@@ -26,6 +26,7 @@ window.__find=(sel)=>{const vis=__vis;
  if(sel.startsWith('text~')){const t=sel.slice(5);const els=[...document.querySelectorAll('div,span,b,strong,td,th,label,p')].filter(e=>vis(e)&&e.textContent.includes(t));return els.sort((a,b)=>a.textContent.length-b.textContent.length)[0]||null;}
  if(sel.startsWith('text:')){const t=sel.slice(5);const els=[...document.querySelectorAll('button,a')].filter(e=>vis(e)&&e.textContent.trim().startsWith(t));return els.sort((a,b)=>a.textContent.length-b.textContent.length)[0]||null;}
  for(const s of sel.split(',')){const e=[...document.querySelectorAll(s)].find(vis);if(e)return e;}return null;};`;
+const TALL=['s08_result','s09_detail','s10_cert','s25_eng_over'];
 const A='card:추가 업무 할증',B='기본 정보 입력',P='공사 정보',D='산출 근거 상세';
 const SHOTS=[
  {id:'s01_overview',tab:'main',clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar-wrap','요약 스트립'],['card:공사 정보','공사 정보'],['card:대가기준 선택','대가기준 선택'],['.result-card','산출 결과'],['card:산출 근거 상세','산출 근거'],['#fab-group','초기화·이용안내']]},
@@ -68,6 +69,7 @@ const SHOTS=[
  for(const S of SHOTS){
   if(S.tab){await pg.evaluate(t=>{goTab(t);window.scrollTo(0,0);},S.tab);await pg.waitForTimeout(700);}
   if(S.pre){try{await pg.evaluate(S.pre);}catch(e){errs.push(S.id+' pre '+e.message);}}
+  if(TALL.includes(S.id))await pg.setViewportSize({width:VW,height:1600}); /* 결과 카드가 낮은 화면에서 눌려 잘리므로 긴 화면에서 */
   await pg.waitForTimeout(S.wait||700);
   if(S.id==='s10_cert')ex.cert=await readEx(); if(S.id==='s25_eng_over')ex.engOver=await readEx(); if(S.id==='s24_plant')ex.plant=await readEx();
   if(S.id==='s26_arch_over_a4')ex.archOverA4=await pg.evaluate(()=>((document.querySelector('#a4Page .a4-calc-tbl tfoot')||{}).innerText||'').replace(/\s+/g,' ').trim()+' | '+[...document.querySelectorAll('#a4Page p')].map(p=>p.innerText).filter(t=>t.includes('제16조제3항')).join(' ').replace(/\s+/g,' '));
@@ -86,6 +88,7 @@ const SHOTS=[
   const c=info.clip;const cl={x:Math.max(0,c.x),y:Math.max(0,c.y),width:Math.min(c.width,VW),height:c.height};
   if(S.clip==='viewport'){await pg.screenshot({path:path.join(out,S.id+'.png'),clip:{x:0,y:0,width:VW,height:VH}});}
   else{await pg.screenshot({path:path.join(out,S.id+'.png'),clip:cl,fullPage:true});}
+  if(TALL.includes(S.id))await pg.setViewportSize({width:VW,height:VH});
   meta[S.id]={w:Math.round(cl.width),h:Math.round(cl.height),marks:info.marks};
   if(S.post){try{await pg.evaluate(S.post);}catch(e){errs.push(S.id+' post '+e.message);}await pg.waitForTimeout(500);}
  }

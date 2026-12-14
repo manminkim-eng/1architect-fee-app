@@ -16,6 +16,7 @@ D = json.load(open(os.path.join(HERE, '_appdata.json'), encoding='utf-8'))
 
 VER = 'Ver-6.1'
 WEB = 'v6.1.5'
+TOOL = 'v6.1.13'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = 'FEE_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/1architect-fee-app/'
@@ -53,6 +54,7 @@ EXTRA_CSS = """<style>
 #fig-s10_cert,#fig-s13_a4page,#fig-s14_eng_input,#fig-s16_eng_a4page,#fig-s26_arch_over_a4{max-width:540px}
 .wide table{font-size:12.5px}.wide th,.wide td{padding:6px 7px;white-space:nowrap}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 .nw{white-space:nowrap}
 @media print{
   figure.shot{max-width:none!important}
@@ -66,6 +68,7 @@ EXTRA_CSS = """<style>
 </style>"""
 W = lambda t: '<div class="wide">' + t + '</div>'
 K = lambda t: '<div class="k1">' + t + '</div>'
+KW = lambda t: '<div class="k2">' + t + '</div>'   # 첫 칸 최소 170px(화면 768px 이상 · 인쇄)
 N = lambda v: '<span class="nw">' + v + '</span>'
 
 TOC = [
@@ -109,7 +112,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">공공기관 건축사 업무대가 산출기는 예정 공사비와 건축물 용도를 넣으면 「공공발주사업에 대한 건축사의 업무범위와 대가기준」 별표4·별표5의 공사비요율을 직선보간해 건축설계·공사감리 대가를 계산하고, A4 산출서로 출력하는 웹 계산도구입니다. 「엔지니어링사업대가의 기준」 별표1~4 요율도 같은 화면에서 계산합니다. 발주 부서 담당자와 건축사사무소 실무자가 화면 순서대로 따라 하며 용역비를 산출할 수 있도록 작성했습니다.</p>
 {K(T([
- ['대상 프로그램', f'공공기관 건축사 업무대가 산출기 <b>MANMIN {VER}</b> (웹 {WEB}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'공공기관 건축사 업무대가 산출기 <b>MANMIN {VER}</b> (웹 {TOOL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/1architect-fee-app</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (화면 표기와 같은 판 번호 — 웹 6.1.x 묶음, 이번 기준 {WEB}) · {DATE} · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">업무대가 산출기 열기</a>'],
@@ -436,7 +439,7 @@ S.append(f"""<section class="ch" id="ch5"><h2><span class="n">05</span>실무 �
 
 # ───────────── 6
 S.append(f"""<section class="ch" id="ch6"><h2><span class="n">06</span>문제 해결 · FAQ</h2>
-{T([
+{KW(T([
  ['결과가 표시되지 않습니다', '예정 공사비가 비어 있으면 「공사비 미입력 — 산출 대기」, 0이면 빨간 칸과 「계산 불가」가 표시됩니다. 0보다 큰 숫자를 넣으면 바로 계산됩니다(3-3).'],
  ['체크 칸 옆 글자를 눌러도 됩니까', '됩니다. Ver-6.1부터 특수 설비 요구 · 리모델링 · BF 인증 · 화학·가스 · 부대시설 모두 글자를 눌러도 한 번에 켜지고 꺼집니다.'],
  ['1조원 도로 기본설계 요율이 예전 산출서(1.085%)와 다릅니다', 'v6.1.5에서 5,000억원 초과 공식 요율과 산업플랜트 배수 요율을 고시 비고대로 소수점 셋째자리에서 반올림하도록 바로잡았습니다. 1.085 % → 1.09 %(10,850,000,000 → 10,900,000,000원). 공사비 구간 사이의 보간 요율과 본문 예제 4건은 그대로입니다(3-16).'],
@@ -450,7 +453,7 @@ S.append(f"""<section class="ch" id="ch6"><h2><span class="n">06</span>문제 �
  ['PDF에 배경색이 없습니다', '인쇄 창 「설정 더보기」에서 「배경 그래픽」을 켭니다.'],
  ['상주감리·건설사업관리 대가는 어디서 계산합니까', '이 프로그램의 대상이 아닙니다. 실비정액가산식(제17조)으로 산정합니다(4-7).'],
  ['매뉴얼 버튼이 열리지 않습니다', '매뉴얼은 인터넷 연결이 필요합니다. 오프라인이면 안내 문구만 표시됩니다.'],
-], ['증상·질문', '해결'])}
+], ['증상·질문', '해결']))}
 </section>""")
 
 # ───────────── 부록

@@ -65,6 +65,7 @@ EXTRA_CSS = """<style>
   .wide table{font-size:9pt}.wide th,.wide td{padding:4px 5px}
   .pair{grid-template-columns:1fr 1fr}
 }
+@media print{#ch6 .tbl{break-inside:auto}#ch6 tr{break-inside:avoid}#ch6 thead{display:table-header-group}#ch6 .tbl td{padding-top:6px;padding-bottom:6px}} /* 한 쪽보다 긴 표 · 그림이 제목과 떨어져 빈 쪽이 생기는 것 방지 */
 </style>"""
 W = lambda t: '<div class="wide">' + t + '</div>'
 K = lambda t: '<div class="k1">' + t + '</div>'
